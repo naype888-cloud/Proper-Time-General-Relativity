@@ -99,7 +99,7 @@ le cube en fixe le coefficient.
 - `coupling_eq_eight_pi_iff` et `clausius_bitEta_eight_pi` : le couplage 8π ℓ².
 
 **Invariance canonique.** Pour une isométrie U, des échelles réelles a, c non nulles et des
-décalages réels b, e, le défaut de Gram de a U A U⁻¹ + b et c U B U⁻¹ + e dans l'état U ψ vaut
+décalages réels b, e, le défaut de Gram de a·U A U⁻¹ + b et c·U B U⁻¹ + e dans l'état U ψ vaut
 a² c² fois celui de A et B dans l'état ψ. Son signe ne dépend donc ni de la base, ni des unités,
 ni de l'origine.
 
