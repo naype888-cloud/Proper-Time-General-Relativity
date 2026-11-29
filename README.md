@@ -38,7 +38,7 @@
 > **5 · Niven** : dès `N = 3`, `cos(π/(N+1))` est irrationnel, donc le pas n'est jamais une fraction rationnelle de `1/|t|`.
 > **6 · Masse effective** : la masse effective de la bande, `m* = 1/E''(0) = 1/(2 t a²)`, a une énergie au repos `m* c² = 2 t cos²(π/(N+1))` où a s'élimine encore ; `α_G = G m*²/c > 0`.
 > **7 · Équivalence et `g₀₀`** : dans le référentiel accéléré, `g₀₀ = −(1 + αξ)² = −(1 + 2Φ) − Φ²` avec `Φ = αξ`, et une horloge statique bat à `1 + αξ` ; le champ faible de `Φ = −GM/r` a, en `r₀`, la même pente de `g₀₀` que le référentiel d'accélération `GM/r₀²`.
-> **8 · Einstein** : l'horloge accélérée fixe la température `α/2π`, et la relation de Clausius sur chaque nappe de lumière, avec `η = 1/(4ℓ²)`, donne `Ric − ½ R g + Λ g = 8π ℓ² T`.
+> **8 · Einstein** : l'horloge accélérée fixe la température `α/2π`, et la relation de Clausius sur chaque nappe de lumière, avec `η = 1/(4ℓ²)`, donne `Ric − ½ R g + Λ g = 8π ℓ² T`. Avec la loi d'aire du cube, un bit log 2 par pas d'aire a², l'entropie par unité d'aire est η_bit = log 2 / a², et le couplage vaut 8π ℓ² exactement quand a² = 4 ℓ² log 2.
 > **9 · Le cube ouvert** : sur le produit de trois chaînes, deux observables distinctes parmi `H_k, X_k` commutent si et seulement si elles sont sur des axes différents ; dès `4 × 4 × 4`, le quantum volumétrique est strictement positif (`𝒱 > 0`) et, dans l'état de courant maximal, Robertson 1934 est strict pour les six observables (`|det Ω| < det Σ`) ; dans cet état, le rapport de Mandelstam–Tamm vaut `1/C²` sur chaque axe. Le pas, `m* c²`, le cube, l'équivalence, Unruh et Einstein sont réunis dans `unified_properTime_generalRelativity`.
 > **10 · Les ponts avec l'équipe Physlib** : la norme de l'accélération par paires de Qianli Ma est `G m/‖d‖²`, l'accélération du référentiel de l'étape 7 ; si `r_s = 2GM`, le champ faible `−(1 + 2Φ)` est exactement `−g_tt` de la métrique de Schwarzschild extérieure de Philippe Kevorkian, pour tout r ; l'équation d'Einstein de l'étape 8 s'énonce sur les vecteurs de type lumière de Physlib (Matteo Cipollina, Joseph Tooby-Smith).
 
@@ -87,6 +87,18 @@ du référentiel d'accélération `GM/r₀²` (`Frame.equivalence`). Réunis : `
 par le temps propre relativiste, de période imaginaire minimale `2π/α` et de température `α/2π`
 (`acceleratedClock`). Clausius sur chaque nappe de lumière avec `η = 1/(4ℓ²)`, et `∇f = ½ ∇R`,
 donnent l'équation d'Einstein de couplage `8π ℓ²` (`einstein_eightPi`).
+
+**Le bit fixe le couplage.** Une coupe du cube traversée par N pas d'aire a² porte N bits :
+S = N log 2 = η_bit · N a², avec η_bit = log 2 / a² (`entropy_eq_bitEta_mul_area`). La relation de
+Clausius avec η_bit équivaut à R_kk = 2π a² / log 2 · T_kk (`clausius_bitEta_iff`), et ce couplage
+vaut 8π ℓ² si et seulement si a² = 4 ℓ² log 2, l'aire du bit de Bekenstein et Mukhanov
+(`coupling_eq_eight_pi_iff`, `clausius_bitEta_eight_pi`). La relation de Clausius reste
+l'hypothèse de Jacobson ; le cube en fixe le coefficient.
+
+**Invariance canonique.** Pour une isométrie U, des échelles réelles a, c non nulles et des
+décalages réels b, e, le défaut de Gram de a U A U⁻¹ + b et c U B U⁻¹ + e dans l'état U ψ vaut
+a² c² fois celui de A et B dans l'état ψ (`CanonicalInvariance.gramDefect_canon`). Son signe ne
+dépend donc ni de la base, ni des unités, ni de l'origine (`gramDefect_canon_pos_iff`).
 
 **Le cube ouvert.** Sur le cube `Tx × Ty × Tz`, les observables d'axes différents commutent
 (`Cube.axes_commute`) ; parmi les six observables `H_k, X_k`, deux observables distinctes
@@ -220,6 +232,13 @@ Dans le code Lean l'accélération s'appelle a (`Rindler.time a`), sans lien ave
 [`ProperTimeGeneralRelativity.lean`](src/ProperTimeGeneralRelativity.lean) (`einstein_eightPi`, `properTime_generalRelativity`).  
 `Ric − κ T` s'annule sur le cône de lumière, donc c'est `f g` ; la trace donne R, et `R/2 − f` est constante.
 
+> **Théorème 8.2 (le bit fixe le couplage).** Avec la loi d'aire du cube, η_bit = log 2 / a², la
+> relation de Clausius équivaut à R_kk = 2π a² / log 2 · T_kk ; ce couplage est 8π ℓ² si et
+> seulement si a² = 4 ℓ² log 2.
+
+*Module formel :* [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) (`clausius_bitEta_iff`, `coupling_eq_eight_pi_iff`, `clausius_bitEta_eight_pi`).  
+L'entropie par unité d'aire n'est plus une donnée : elle vient du pas du cube. La relation de Clausius elle-même reste l'hypothèse de Jacobson.
+
 ### Étape 9 : le cube ouvert
 
 > **Proposition 9.1 (Physlib).** Parmi les six observables `H_k, X_k`, deux observables distinctes commutent si et seulement si elles sont sur des axes différents. Dans tout état, (b_x b_y b_z)² ≤ det Σ avec `b_k = ω⟨[H_k, X_k]⟩`. Dans l'état de courant maximal du cube : `det Σ = (C_x C_y C_z)² (b_x b_y b_z)²` ; dès `4 × 4 × 4`, `|det Ω| < det Σ` ; sur chaque axe, `⟨J_k⟩² / (4 Var H_k Var X_k) = 1/C_k²`. Dès `4 × 4 × 4`, `𝒱 = δ(Nx) δ(Ny) δ(Nz) > 0`.
@@ -334,6 +353,12 @@ Liste complète tirée de l'en-tête `Authors` de chaque fichier de Physlib impo
 | [`Bridges.lean`](src/ProperTimeGeneralRelativity/Bridges.lean) | `equivalence_pairGravity` | référentiel accéléré de `‖a‖` = champ faible au premier ordre | `0 sorry` |
 | [`Bridges.lean`](src/ProperTimeGeneralRelativity/Bridges.lean) | `weakField_eq_neg_gttOut` | `−(1 + 2Φ) = −g_tt` si `r_s = 2GM` (Philippe Kevorkian) | `0 sorry` |
 | [`Bridges.lean`](src/ProperTimeGeneralRelativity/Bridges.lean) | `equivalence_gttOut` | `−g_tt` = référentiel d'accélération `r_s/(2r₀²)` au premier ordre | `0 sorry` |
+| [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) | `entropy_eq_bitEta_mul_area` | loi d'aire exacte du cube, N log 2 = η_bit · N a² | `0 sorry` |
+| [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) | `clausius_bitEta_iff` | Clausius avec η_bit ⟺ R_kk = 2π a² / log 2 · T_kk | `0 sorry` |
+| [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) | `coupling_eq_eight_pi_iff` | 2π a² / log 2 = 8π ℓ² ⟺ a² = 4 ℓ² log 2 | `0 sorry` |
+| [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) | `clausius_bitEta_eight_pi` | avec le bit a² = 4 ℓ² log 2, Clausius donne R_kk = 8π ℓ² T_kk | `0 sorry` |
+| [`CanonicalInvariance.lean`](src/ProperTimeGeneralRelativity/CanonicalInvariance.lean) | `gramDefect_canon` | le défaut de Gram de la classe canonique est multiplié par a² c² | `0 sorry` |
+| [`CanonicalInvariance.lean`](src/ProperTimeGeneralRelativity/CanonicalInvariance.lean) | `gramDefect_canon_pos_iff` | le signe du défaut de Gram est un invariant canonique | `0 sorry` |
 
 `Unruh.lean`, `Clausius.lean`, `NullForms.lean` et `EinsteinEquation.lean` formalisent la thermodynamique
 de l'espace-temps et la dérivation de l'équation d'Einstein (T. Jacobson, *Phys. Rev. Lett.* 75, 1995, 1260).

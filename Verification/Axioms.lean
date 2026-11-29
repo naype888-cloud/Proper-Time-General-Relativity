@@ -23,3 +23,9 @@ import ProperTimeGeneralRelativity
 #print axioms ProperTimeGR.causalCharacter_maxCurrentGramVector_eq_lightLike_iff
 #print axioms ProperTimeGR.properTime_maxCurrentGramVector_pos
 #print axioms ProperTimeGR.properTime_maxCurrentGramVector_eq_zero
+#print axioms LightSheet.entropy_eq_bitEta_mul_area
+#print axioms LightSheet.clausius_bitEta_iff
+#print axioms LightSheet.coupling_eq_eight_pi_iff
+#print axioms LightSheet.clausius_bitEta_eight_pi
+#print axioms ProperTimeGR.CanonicalInvariance.gramDefect_canon
+#print axioms ProperTimeGR.CanonicalInvariance.gramDefect_canon_pos_iff

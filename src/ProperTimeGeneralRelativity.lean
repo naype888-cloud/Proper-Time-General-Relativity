@@ -15,6 +15,8 @@ public import ProperTimeGeneralRelativity.Bridges
 public import ProperTimeGeneralRelativity.PathGraph
 public import ProperTimeGeneralRelativity.GramVector
 public import ProperTimeGeneralRelativity.Gravity.EinsteinEquation
+public import ProperTimeGeneralRelativity.Gravity.CubeClausius
+public import ProperTimeGeneralRelativity.CanonicalInvariance
 public import Physlib.Relativity.Causality.LightLike
 
 /-!
