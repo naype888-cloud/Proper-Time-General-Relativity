@@ -89,16 +89,22 @@ par le temps propre relativiste, de période imaginaire minimale `2π/α` et de 
 donnent l'équation d'Einstein de couplage `8π ℓ²` (`einstein_eightPi`).
 
 **Le bit fixe le couplage.** Une coupe du cube traversée par N pas d'aire a² porte N bits :
-S = N log 2 = η_bit · N a², avec η_bit = log 2 / a² (`entropy_eq_bitEta_mul_area`). La relation de
-Clausius avec η_bit équivaut à R_kk = 2π a² / log 2 · T_kk (`clausius_bitEta_iff`), et ce couplage
-vaut 8π ℓ² si et seulement si a² = 4 ℓ² log 2, l'aire du bit de Bekenstein et Mukhanov
-(`coupling_eq_eight_pi_iff`, `clausius_bitEta_eight_pi`). La relation de Clausius reste
-l'hypothèse de Jacobson ; le cube en fixe le coefficient.
+S = N log 2 = η_bit · N a², avec η_bit = log 2 / a². La relation de Clausius avec η_bit équivaut
+à R_kk = 2π a² / log 2 · T_kk, et ce couplage vaut 8π ℓ² si et seulement si a² = 4 ℓ² log 2,
+l'aire du bit de Bekenstein et Mukhanov. La relation de Clausius reste l'hypothèse de Jacobson ;
+le cube en fixe le coefficient.
+
+- `entropy_eq_bitEta_mul_area` : la loi d'aire exacte du cube.
+- `clausius_bitEta_iff` : la relation de Clausius avec η_bit.
+- `coupling_eq_eight_pi_iff` et `clausius_bitEta_eight_pi` : le couplage 8π ℓ².
 
 **Invariance canonique.** Pour une isométrie U, des échelles réelles a, c non nulles et des
 décalages réels b, e, le défaut de Gram de a U A U⁻¹ + b et c U B U⁻¹ + e dans l'état U ψ vaut
-a² c² fois celui de A et B dans l'état ψ (`CanonicalInvariance.gramDefect_canon`). Son signe ne
-dépend donc ni de la base, ni des unités, ni de l'origine (`gramDefect_canon_pos_iff`).
+a² c² fois celui de A et B dans l'état ψ. Son signe ne dépend donc ni de la base, ni des unités,
+ni de l'origine.
+
+- `CanonicalInvariance.gramDefect_canon` : le défaut est multiplié par a² c².
+- `CanonicalInvariance.gramDefect_canon_pos_iff` : son signe est invariant.
 
 **Le cube ouvert.** Sur le cube `Tx × Ty × Tz`, les observables d'axes différents commutent
 (`Cube.axes_commute`) ; parmi les six observables `H_k, X_k`, deux observables distinctes
@@ -240,7 +246,12 @@ Dans le code Lean l'accélération s'appelle a (`Rindler.time a`), sans lien ave
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_etape8_bit.png"><img src="assets/claro/plaque_etape8_bit.png" alt="Loi d'aire du cube S = N log 2 = η_bit N a², puis Clausius avec η_bit donne R_kk = 2πa²/log 2 · T_kk, et a² = 4ℓ² log 2 donne R_kk = 8πℓ² T_kk" width="860"></picture>
 </div>
 
-*Module formel :* [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) (`clausius_bitEta_iff`, `coupling_eq_eight_pi_iff`, `clausius_bitEta_eight_pi`).  
+*Module formel :* [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean)
+
+- `clausius_bitEta_iff`
+- `coupling_eq_eight_pi_iff`
+- `clausius_bitEta_eight_pi`
+
 L'entropie par unité d'aire n'est plus une donnée : elle vient du pas du cube. La relation de Clausius elle-même reste l'hypothèse de Jacobson.
 
 ### Étape 9 : le cube ouvert
