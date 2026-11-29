@@ -236,6 +236,10 @@ Dans le code Lean l'accélération s'appelle a (`Rindler.time a`), sans lien ave
 > relation de Clausius équivaut à R_kk = 2π a² / log 2 · T_kk ; ce couplage est 8π ℓ² si et
 > seulement si a² = 4 ℓ² log 2.
 
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_etape8_bit.png"><img src="assets/claro/plaque_etape8_bit.png" alt="Loi d'aire du cube S = N log 2 = η_bit N a², puis Clausius avec η_bit donne R_kk = 2πa²/log 2 · T_kk, et a² = 4ℓ² log 2 donne R_kk = 8πℓ² T_kk" width="860"></picture>
+</div>
+
 *Module formel :* [`CubeClausius.lean`](src/ProperTimeGeneralRelativity/Gravity/CubeClausius.lean) (`clausius_bitEta_iff`, `coupling_eq_eight_pi_iff`, `clausius_bitEta_eight_pi`).  
 L'entropie par unité d'aire n'est plus une donnée : elle vient du pas du cube. La relation de Clausius elle-même reste l'hypothèse de Jacobson.
 
