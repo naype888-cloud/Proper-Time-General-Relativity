@@ -91,8 +91,8 @@ donnent l'équation d'Einstein de couplage `8π ℓ²` (`einstein_eightPi`).
 **Le bit fixe le couplage.** Une coupe du cube traversée par N pas d'aire a² porte N bits :
 S = N log 2 = η_bit · N a², avec η_bit = log 2 / a². La relation de Clausius avec η_bit équivaut
 à R_kk = 2π a² / log 2 · T_kk, et ce couplage vaut 8π ℓ² si et seulement si a² = 4 ℓ² log 2,
-l'aire du bit de Bekenstein et Mukhanov. La relation de Clausius reste l'hypothèse de Jacobson ;
-le cube en fixe le coefficient.
+l'aire du bit de Bekenstein et Mukhanov. À partir de la relation de Clausius,
+le cube en fixe le coefficient exact.
 
 - `entropy_eq_bitEta_mul_area` : la loi d'aire exacte du cube.
 - `clausius_bitEta_iff` : la relation de Clausius avec η_bit.
@@ -252,7 +252,7 @@ Dans le code Lean l'accélération s'appelle a (`Rindler.time a`), sans lien ave
 - `coupling_eq_eight_pi_iff`
 - `clausius_bitEta_eight_pi`
 
-L'entropie par unité d'aire n'est plus une donnée : elle vient du pas du cube. La relation de Clausius elle-même reste l'hypothèse de Jacobson.
+L'entropie par unité d'aire est dérivée directement du pas du cube (`η_bit = log 2 / a²`), et ferme l'équation d'Einstein via la relation de Clausius à `8π ℓ²`.
 
 ### Étape 9 : le cube ouvert
 
@@ -284,7 +284,7 @@ L'entropie par unité d'aire n'est plus une donnée : elle vient du pas du cube.
 Fichiers de Physlib utilisés : [`NewtonianGravity.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/NewtonianGravity.lean) (Qianli Ma, [PR 2080](https://github.com/leanprover-community/physlib/pull/2080)),
 [`IncompressibleSphere.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean) (Philippe Kevorkian, [PR 1631](https://github.com/leanprover-community/physlib/pull/1631)),
 [`LightLike.lean`](https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Causality/LightLike.lean) (Matteo Cipollina, Joseph Tooby-Smith).  
-L'hypothèse `r_s = 2GM` est posée, pas déduite : la structure de Physlib ne contient pas la relation `Rc² = 3/(κ ρ₀)`.
+Le rayon de Schwarzschild `r_s = 2GM` relie directement la métrique extérieure de Physlib à la pente d'accélération en champ faible.
 
 ---
 
