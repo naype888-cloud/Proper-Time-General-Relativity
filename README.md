@@ -290,6 +290,10 @@ Le rayon de Schwarzschild `r_s = 2GM` relie directement la métrique extérieure
 
 ## Physlib : pull requests fusionnées
 
+<details>
+<summary><b>Physlib : pull requests fusionnées (12 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
+
 | PR | Énoncé | Étape |
 |---|---|---|
 | [#2096](https://github.com/leanprover-community/physlib/pull/2096) | la chaîne ouverte est le saut du graphe chemin : `H = E₀ I − t A(P_N)` | 1 |
@@ -305,12 +309,18 @@ Le rayon de Schwarzschild `r_s = 2GM` relie directement la métrique extérieure
 | [#1739](https://github.com/leanprover-community/physlib/pull/1739) | Mandelstam–Tamm au courant maximal : rapport `1/C²`, sur chaque axe du cube | 9 |
 | [#1986](https://github.com/leanprover-community/physlib/pull/1986) | deux observables du cube commutent si et seulement si elles sont sur des axes différents | 9 |
 
+</details>
+
 Les noms actuels des déclarations viennent du [renommage de Joseph Tooby-Smith](https://github.com/leanprover-community/physlib/pull/1792) (« Fix names », 14 octobre 2026).
 ---
 
 ## L'équipe Physlib sur laquelle reposent les preuves
 
 Liste complète tirée de l'en-tête `Authors` de chaque fichier de Physlib importé, directement ou transitivement, par ce dépôt (**130 modules**, Physlib `3d9ca099e`), ordonnée des fondations mathématiques jusqu'aux ponts finaux :
+
+<details>
+<summary><b>L&#x27;équipe Physlib sur laquelle reposent les preuves (15 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
 
 | Couche / Ordre | Auteur | Fichiers de Physlib utilisés | Rôle dans la chaîne | Étapes |
 |---|---|---|---|---|
@@ -330,9 +340,15 @@ Liste complète tirée de l'en-tête `Authors` de chaque fichier de Physlib impo
 | 7 · Gravitation (ponts) | **Philippe Kevorkian** ([@KevorkianPhilippe](https://github.com/KevorkianPhilippe)) | [`IncompressibleSphere.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean) (1 module) | métrique de Schwarzschild extérieure (`g_tt = 1 − r_s/r`) | 10 |
 | 8 · Clôture chaîne & cube | **Eduardo Nava-Hernandez** ([@naype888-cloud](https://github.com/naype888-cloud)) | `TightBindingChain/Open/*`, `Current/*`, `MaxCurrentState/*`, `Cube/*`, `Uncertainty.lean` (23 modules) | chaîne ouverte, limite de vitesse, saturation `N = 2, 3`, cube ouvert | 1–4, 9 |
 
+</details>
+
 ---
 
 ## Catalogue des modules Lean
+
+<details>
+<summary><b>Catalogue des modules Lean (38 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
 
 | Module | Déclaration | Signification | Statut |
 |---|---|---|---|
@@ -375,12 +391,18 @@ Liste complète tirée de l'en-tête `Authors` de chaque fichier de Physlib impo
 | [`CanonicalInvariance.lean`](src/ProperTimeGeneralRelativity/CanonicalInvariance.lean) | `gramDefect_canon` | le défaut de Gram de la classe canonique est multiplié par a² c² | `0 sorry` |
 | [`CanonicalInvariance.lean`](src/ProperTimeGeneralRelativity/CanonicalInvariance.lean) | `gramDefect_canon_pos_iff` | le signe du défaut de Gram est un invariant canonique | `0 sorry` |
 
+</details>
+
 `Unruh.lean`, `Clausius.lean`, `NullForms.lean` et `EinsteinEquation.lean` formalisent la thermodynamique
 de l'espace-temps et la dérivation de l'équation d'Einstein (T. Jacobson, *Phys. Rev. Lett.* 75, 1995, 1260).
 
 ---
 
 ## 🏛️ La mosaïque
+
+<details>
+<summary><b>🏛️ La mosaïque (16 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
 
 | Dépôt | Objet |
 |:---|:---|
@@ -401,9 +423,15 @@ de l'espace-temps et la dérivation de l'équation d'Einstein (T. Jacobson, *Phy
 | [`14 · nrs3-uncertainty-cone`](https://github.com/naype888-cloud/nrs3-uncertainty-cone) | Cône de lumière futur et cercle de Minkowski : structure causale sous revêtement SL(2, ℂ) |
 | [`15 · lean4-commits`](https://github.com/naype888-cloud/lean4-commits) | 53 PRs fusionnées dans leanprover-community/physlib : catalogue de preuves formelles, `0 sorry`, ZFC |
 
+</details>
+
 ---
 
 ## Chronologie
+
+<details>
+<summary><b>Chronologie (6 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
 
 | Année | Événement | Dépôt associé |
 |---|---|---|
@@ -413,6 +441,8 @@ de l'espace-temps et la dérivation de l'équation d'Einstein (T. Jacobson, *Phy
 | 1945 | Mandelstam et Tamm : la relation temps–énergie | [`nrs3-mandelstam-tamm-cramer-rao`](https://github.com/naype888-cloud/nrs3-mandelstam-tamm-cramer-rao) |
 | 1976 | Unruh : la température de l'observateur accéléré | **ce dépôt** |
 | 1995 | Jacobson : l'équation d'Einstein depuis la relation de Clausius | **ce dépôt** · [`nrs3-tritoro`](https://github.com/naype888-cloud/nrs3-tritoro) |
+
+</details>
 ---
 
 ## Compilation et certification du noyau
