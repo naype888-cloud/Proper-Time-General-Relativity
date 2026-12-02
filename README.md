@@ -39,7 +39,7 @@
 > **6 · Masse effective** : la masse effective de la bande, `m* = 1/E''(0) = 1/(2 t a²)`, a une énergie au repos `m* c² = 2 t cos²(π/(N+1))` où a s'élimine encore ; `α_G = G m*²/c > 0`.
 > **7 · Équivalence et `g₀₀`** : dans le référentiel accéléré, `g₀₀ = −(1 + αξ)² = −(1 + 2Φ) − Φ²` avec `Φ = αξ`, et une horloge statique bat à `1 + αξ` ; le champ faible de `Φ = −GM/r` a, en `r₀`, la même pente de `g₀₀` que le référentiel d'accélération `GM/r₀²`.
 > **8 · Einstein** : l'horloge accélérée fixe la température `α/2π`, et la relation de Clausius sur chaque nappe de lumière, avec `η = 1/(4ℓ²)`, donne `Ric − ½ R g + Λ g = 8π ℓ² T`. Avec la loi d'aire du cube, un bit log 2 par pas d'aire a², l'entropie par unité d'aire est η_bit = log 2 / a², et le couplage vaut 8π ℓ² exactement quand a² = 4 ℓ² log 2.
-> **9 · Le cube ouvert** : sur le produit de trois chaînes, deux observables distinctes parmi `H_k, X_k` commutent si et seulement si elles sont sur des axes différents ; dès `4 × 4 × 4`, le quantum volumétrique est strictement positif (`𝒱 > 0`) et, dans l'état de courant maximal, Robertson 1934 est strict pour les six observables (`|det Ω| < det Σ`) ; dans cet état, le rapport de Mandelstam–Tamm vaut `1/C²` sur chaque axe. Le pas, `m* c²`, le cube, l'équivalence, Unruh et Einstein sont réunis dans `unified_properTime_generalRelativity`.
+> **9 · Le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle)** : sur le produit de trois chaînes, deux observables distinctes parmi `H_k, X_k` commutent si et seulement si elles sont sur des axes différents ; dès `4 × 4 × 4`, le quantum volumétrique est strictement positif (`𝒱 > 0`) et, dans l'état de courant maximal, Robertson 1934 est strict pour les six observables (`|det Ω| < det Σ`) ; dans cet état, le rapport de Mandelstam–Tamm vaut `1/C²` sur chaque axe. Le pas, `m* c²`, le cube, l'équivalence, Unruh et Einstein sont réunis dans `unified_properTime_generalRelativity`.
 > **10 · Les ponts avec l'équipe Physlib** : la norme de l'accélération par paires de Qianli Ma est `G m/‖d‖²`, l'accélération du référentiel de l'étape 7 ; si `r_s = 2GM`, le champ faible `−(1 + 2Φ)` est exactement `−g_tt` de la métrique de Schwarzschild extérieure de Philippe Kevorkian, pour tout r ; l'équation d'Einstein de l'étape 8 s'énonce sur les vecteurs de type lumière de Physlib (Matteo Cipollina, Joseph Tooby-Smith).
 
 <div align="center">
@@ -106,7 +106,7 @@ ni de l'origine.
 - `CanonicalInvariance.gramDefect_canon` : le défaut est multiplié par a² c².
 - `CanonicalInvariance.gramDefect_canon_pos_iff` : son signe est invariant.
 
-**Le cube ouvert.** Sur le cube `Tx × Ty × Tz`, les observables d'axes différents commutent
+**Le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle).** Sur le cube `Tx × Ty × Tz`, les observables d'axes différents commutent
 (`Cube.axes_commute`) ; parmi les six observables `H_k, X_k`, deux observables distinctes
 commutent si et seulement si elles sont sur des axes différents (`Cube.pairs_commute_iff`). Dans
 tout état, (b_x b_y b_z)² ≤ det Σ avec `b_k = ω⟨[H_k, X_k]⟩` (`Cube.robertson_det`) ; dans l'état
@@ -254,7 +254,7 @@ Dans le code Lean l'accélération s'appelle a (`Rindler.time a`), sans lien ave
 
 L'entropie par unité d'aire est dérivée directement du pas du cube (`η_bit = log 2 / a²`), et ferme l'équation d'Einstein via la relation de Clausius à `8π ℓ²`.
 
-### Étape 9 : le cube ouvert
+### Étape 9 : le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle)
 
 > **Proposition 9.1 (Physlib).** Parmi les six observables `H_k, X_k`, deux observables distinctes commutent si et seulement si elles sont sur des axes différents. Dans tout état, (b_x b_y b_z)² ≤ det Σ avec `b_k = ω⟨[H_k, X_k]⟩`. Dans l'état de courant maximal du cube : `det Σ = (C_x C_y C_z)² (b_x b_y b_z)²` ; dès `4 × 4 × 4`, `|det Ω| < det Σ` ; sur chaque axe, `⟨J_k⟩² / (4 Var H_k Var X_k) = 1/C_k²`. Dès `4 × 4 × 4`, `𝒱 = δ(Nx) δ(Ny) δ(Nz) > 0`.
 
@@ -302,7 +302,7 @@ Le rayon de Schwarzschild `r_s = 2GM` relie directement la métrique extérieure
 | [#1723](https://github.com/leanprover-community/physlib/pull/1723) | `1 < C` dès `N = 4` | 4 |
 | [#1735](https://github.com/leanprover-community/physlib/pull/1735) | `C` strictement croissant dès quatre sites, `C < √(π²/3 − 2)` | 4 |
 | [#1734](https://github.com/leanprover-community/physlib/pull/1734) | `C → √(π²/3 − 2)` pour les longues chaînes | 4 |
-| [#1725](https://github.com/leanprover-community/physlib/pull/1725) | le cube ouvert : les observables d'axes différents commutent | 9 |
+| [#1725](https://github.com/leanprover-community/physlib/pull/1725) | le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) : les observables d'axes différents commutent | 9 |
 | [#1730](https://github.com/leanprover-community/physlib/pull/1730) | Robertson 1934 pour plusieurs observables : `\|det Ω\| ≤ det Σ` | 9 |
 | [#1742](https://github.com/leanprover-community/physlib/pull/1742) | Robertson 1934 sur le cube ; `det Σ` au courant maximal ; strict dès `4 × 4 × 4` | 9 |
 | [#1756](https://github.com/leanprover-community/physlib/pull/1756) | le quantum volumétrique `𝒱 = δ(Nx) δ(Ny) δ(Nz)`, positif dès `4 × 4 × 4` | 9 |
@@ -338,7 +338,7 @@ Liste complète tirée de l'en-tête `Authors` de chaque fichier de Physlib impo
 | 6 · Chaîne & Lorentz | **Joseph Tooby-Smith** ([@jstoobysmith](https://github.com/jstoobysmith)) | [`TightBindingChain/Basic.lean`](https://github.com/leanprover-community/physlib/blob/master/Physlib/CondensedMatter/TightBindingChain/Basic.lean), `LorentzGroup/*`, `MinkowskiProduct.lean`, `LightLike.lean` (68 modules) | la chaîne périodique, sa bande `E(k)`, groupe de Lorentz et Minkowski | 1, 5, 6, 8, 10 |
 | 7 · Gravitation (ponts) | **Qianli Ma** ([@hkjtsgmc79-boop](https://github.com/hkjtsgmc79-boop)) | [`NewtonianGravity.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/NewtonianGravity.lean) (1 module) | accélération gravitationnelle par paires | 10 |
 | 7 · Gravitation (ponts) | **Philippe Kevorkian** ([@KevorkianPhilippe](https://github.com/KevorkianPhilippe)) | [`IncompressibleSphere.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean) (1 module) | métrique de Schwarzschild extérieure (`g_tt = 1 − r_s/r`) | 10 |
-| 8 · Clôture chaîne & cube | **Eduardo Nava-Hernandez** ([@naype888-cloud](https://github.com/naype888-cloud)) | `TightBindingChain/Open/*`, `Current/*`, `MaxCurrentState/*`, `Cube/*`, `Uncertainty.lean` (23 modules) | chaîne ouverte, limite de vitesse, saturation `N = 2, 3`, cube ouvert | 1–4, 9 |
+| 8 · Clôture chaîne & cube | **Eduardo Nava-Hernandez** ([@naype888-cloud](https://github.com/naype888-cloud)) | `TightBindingChain/Open/*`, `Current/*`, `MaxCurrentState/*`, `Cube/*`, `Uncertainty.lean` (23 modules) | chaîne ouverte, limite de vitesse, saturation `N = 2, 3`, cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) | 1–4, 9 |
 
 </details>
 
@@ -407,11 +407,11 @@ de l'espace-temps et la dérivation de l'équation d'Einstein (T. Jacobson, *Phy
 | Dépôt | Objet |
 |:---|:---|
 | [`00 · bacqm-substrate`](https://github.com/naype888-cloud/bacqm-systems) | Substrat matériel & moteur du noyau Linux : modules de mémoire dynamiques en temps réel |
-| [`01 · nava-robertson-schrodinger`](https://github.com/naype888-cloud/nava-robertson-schrodinger) | Le canon : l'incertitude élémentaire dimensionnelle sur le cube ouvert, ℂᵈ ⊗ ℂᵈ ⊗ ℂᵈ |
+| [`01 · nava-robertson-schrodinger`](https://github.com/naype888-cloud/nava-robertson-schrodinger) | Le canon : l'incertitude élémentaire dimensionnelle sur le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle), ℂᵈ ⊗ ℂᵈ ⊗ ℂᵈ |
 | [**02 · Proper-Time-General-Relativity**](https://github.com/naype888-cloud/Proper-Time-General-Relativity) | Le temps compte les pas : τ = 1/(φ\|t\|) à quatre sites ; masse effective, équivalence, gravitation *(ce dépôt)* |
 | [`03 · nrs3-mandelstam-tamm-cramer-rao`](https://github.com/naype888-cloud/nrs3-mandelstam-tamm-cramer-rao) | Mandelstam–Tamm et Cramér–Rao : aucun état n'est orthogonal à lui-même avant πħ/(2ΔE) |
 | [`04 · YM-By-Perelmans-surgery-method`](https://github.com/naype888-cloud/YM-By-Perelmans-surgery-method) | Yang–Mills sur réseau : loi d'aire uniforme, matrice de transfert, défaut de fibre (`0 sorry`) |
-| [`05 · nrs3-tightbinding`](https://github.com/naype888-cloud/nrs3-tightbinding) | La chaîne de Physlib, le cube ouvert et la table périodique (H–Og), un cube 3D par élément |
+| [`05 · nrs3-tightbinding`](https://github.com/naype888-cloud/nrs3-tightbinding) | La chaîne de Physlib, le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) et la table périodique (H–Og), un cube 3D par élément |
 | [`06 · nrs3-cristales`](https://github.com/naype888-cloud/nrs3-cristales) | Cristaux : la symétrie donne la forme de Σ et Ω, le spectre donne la taille |
 | [`07 · nrs3-completude`](https://github.com/naype888-cloud/nrs3-completude) | Complétude constructive et limites spectrales par Robertson–Fiedler–Niven–Szegő |
 | [`08 · nrs3-golab`](https://github.com/naype888-cloud/nrs3-golab) | Gołąb, les deux extrêmes : π = 3 (hexagone), 4 (carré) ; produit scalaire → π exact ; stabilité en d = 3 |
